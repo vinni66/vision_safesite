@@ -1,0 +1,136 @@
+=== SLIDE SIZE ===
+W=13.333in  H=7.500in
+
+=== LAYOUTS ===
+  0: 'Title Slide'
+  1: 'Title and Content'
+  2: 'Section Header'
+  3: 'Two Content'
+  4: 'Comparison'
+  5: 'Title Only'
+  6: 'Blank'
+  7: 'Content with Caption'
+  8: 'Picture with Caption'
+  9: 'Title and Vertical Text'
+  10: 'Vertical Title and Text'
+  11: '仅标题'
+
+=== SLIDES (3) ===
+
+==================================================
+SLIDE 1
+==================================================
+BG: transparent/theme
+
+  [AUTO_SHAPE (1)] 'Rectangle 3' pos=(0.0",0.0") size=13.33"x1.23"
+    fill #5B1F1F
+
+  [TEXT_BOX (17)] 'TextBox 7' pos=(3.63",-0.01") size=5.53"x0.84"
+    fill type=BACKGROUND (5)
+    Para[0] align=CENTER (2) spBefore=None text='GM UNIVERSITY '
+      run 'GM UNIVERSITY ' size=558800.0pt bold=None italic=None font=Bodoni MT color=#CA9749
+
+  [TEXT_BOX (17)] 'TextBox 9' pos=(5.34",0.62") size=2.51"x0.57"
+    fill type=BACKGROUND (5)
+    Para[0] align=CENTER (2) spBefore=None text='Davanagere'
+      run 'Davanagere' size=355600.0pt bold=None italic=None font=Bodoni MT color=#CA9749
+
+  [PICTURE (13)] 'Picture 13' pos=(11.75",0.02") size=1.34"x1.2"
+
+  [AUTO_SHAPE (1)] 'Rectangle 14' pos=(0.0",6.88") size=13.33"x0.66"
+    fill #632523
+
+  [PLACEHOLDER (14)] 'Date Placeholder 15' pos=(0.38",6.98") size=3.0"x0.4"
+    Para[0] align=None spBefore=None text='Date :'
+      run 'Date :' size=254000.0pt bold=None italic=None font=Bodoni MT color=#CA9749
+
+  [PLACEHOLDER (14)] 'Title 12' pos=(2.44",3.91") size=8.3"x4.92"
+    Para[0] align=None spBefore=None text='Faculty of Computing and ITSchool of Computer ApplicationsProject Presentation on“Title of the Pr'
+      run 'Faculty of Computing and IT' size=342900.0pt bold=True italic=None font=Arial color=theme
+      run 'School of Computer Applications' size=342900.0pt bold=True italic=None font=Arial color=theme
+      run 'Project Presentation on' size=279400.0pt bold=True italic=None font=Arial color=theme
+      run '“Title of the Project”' size=279400.0pt bold=True italic=None font=Arial color=#FF0000
+      run 'Course: VI Semester BCA ' size=254000.0pt bold=True italic=None font=Arial color=theme
+      run 'Batch No- ___ ' size=254000.0pt bold=True italic=None font=Arial color=theme
+      run 'Project Guide : _________' size=254000.0pt bold=True italic=None font=Arial color=theme
+      run 'Team Members:' size=228600.0pt bold=True italic=None font=Arial color=theme
+      run '1. Name  	USN' size=228600.0pt bold=True italic=None font=Arial color=theme
+
+==================================================
+SLIDE 2
+==================================================
+BG: transparent/theme
+
+  [AUTO_SHAPE (1)] 'Rectangle 6' pos=(-3.49",3.49") size=7.5"x0.51"
+    fill #632523
+
+  [AUTO_SHAPE (1)] 'Right Triangle 10' pos=(10.77",0.0") size=2.57"x2.46"
+    fill #5B1F1F
+
+  [PICTURE (13)] 'Picture 11' pos=(12.0",0.01") size=1.34"x1.2"
+
+  [PLACEHOLDER (14)] 'Title 4' pos=(0.72",0.16") size=7.87"x0.54"
+    Para[0] align=None spBefore=None text='Title of the Project'
+      run 'Title of the Project' size=Nonept bold=None italic=None font=Times New Roman color=theme
+
+  [TEXT_BOX (17)] 'TextBox 7' pos=(1.01",0.82") size=5.84"x5.86"
+    fill type=BACKGROUND (5)
+    Para[0] align=None spBefore=None text='Contents to be covered:	'
+      run 'Contents to be covered:' size=Nonept bold=True italic=None font=Times New Roman color=theme
+    Para[2] align=None spBefore=None text='1. Statement about the Problem '
+      run '1. Statement about the Problem ' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[4] align=None spBefore=None text='2. Objective and Scope of the Project						'
+      run '2. Objective and Scope of the Project						' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[5] align=None spBefore=None text='3. Literature Survey/Related Work						'
+      run '3. Literature Survey/Related Work						' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[6] align=None spBefore=None text='4. Hardware & Software Requirement						'
+      run '4. Hardware & Software Requirement						' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[7] align=None spBefore=None text='5. Existing System								'
+      run '5. Existing System								' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[8] align=None spBefore=None text='6. Proposed System 								'
+      run '6. Proposed System 								' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[9] align=None spBefore=None text='7. System Architecture and Modules						'
+      run '7. System Architecture and Modules						' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[10] align=None spBefore=None text='8. Conclusion 									'
+      run '8. Conclusion 									' size=Nonept bold=None italic=None font=Times New Roman color=theme
+    Para[11] align=None spBefore=None text='9. References/Bibliography.	'
+      run '9. References/Bibliography.	' size=Nonept bold=None italic=None font=Times New Roman color=theme
+
+  [TEXT_BOX (17)] 'TextBox 2' pos=(11.44",6.88") size=1.34"x0.4"
+    fill type=BACKGROUND (5)
+    Para[0] align=CENTER (2) spBefore=None text='1'
+      run '1' size=Nonept bold=None italic=None font=None color=theme
+
+==================================================
+SLIDE 3
+==================================================
+BG: transparent/theme
+
+  [PLACEHOLDER (14)] 'Date Placeholder 3' pos=(0.92",6.95") size=3.0"x0.4"
+
+  [AUTO_SHAPE (1)] 'Rectangle 8' pos=(-3.49",3.49") size=7.5"x0.51"
+    fill #632523
+
+  [AUTO_SHAPE (1)] 'Rectangle 9' pos=(0.51",3.75") size=12.82"x0.91"
+    fill #632523
+    line #632523 w=0
+
+  [TEXT_BOX (17)] 'TextBox 11' pos=(3.85",3.65") size=7.15"x1.11"
+    fill type=BACKGROUND (5)
+    Para[0] align=CENTER (2) spBefore=None text='Thank you all'
+      run 'Thank you all' size=762000.0pt bold=True italic=None font=Cavolini color=?
+
+  [AUTO_SHAPE (1)] 'Right Triangle 12' pos=(10.73",-0.0") size=2.6"x2.48"
+    fill #5B1F1F
+
+  [PICTURE (13)] 'Picture 13' pos=(12.0",0.01") size=1.34"x1.2"
+
+
+=== SLIDE MASTER THEME XML ===
+No clrScheme in master.
+
+=== THEME ELEMENT SEARCH ===
+  {http://schemas.openxmlformats.org/drawingml/2006/main}schemeClr: <a:schemeClr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" val="tx1">
+  <a:tint val="82000"/>
+</a:schemeClr>
+

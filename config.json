@@ -1,0 +1,11 @@
+{
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "your_email@gmail.com",
+    "sender_password": "your_app_password",
+    "receiver_email": "supervisor@example.com",
+    "enable_email": false,
+    "admin_user": "admin",
+    "admin_pass": "safesite123",
+    "retention_days": 7
+}

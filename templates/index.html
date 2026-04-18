@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISION SAFESITE - AI PPE Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-area">
+                <span class="logo-text"><i class="fas fa-shield-halved"></i> VISION <span>SAFESITE</span></span>
+            </div>
+            <div class="status-badge">
+                <span class="indicator blink"></span> <i class="fas fa-broadcast-tower"></i> LIVE MONITORING
+                <span id="recording-indicator" class="indicator rec hidden"></span>
+            </div>
+            <div class="header-actions">
+                <button id="mute-btn" class="btn mini secondary" onclick="toggleMute()"><i class="fas fa-volume-mute"></i> ALARM MUTED</button>
+                <div class="university-brand">GM UNIVERSITY, DAVANGERE</div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <aside class="stats-sidebar">
+                <!-- Safety Score Gauge -->
+                <div class="card glass score-card">
+                    <div class="score-header">
+                        <h3><i class="fas fa-microchip"></i> SAFETY COMPLIANCE</h3>
+                        <span id="compliance-label" class="score-status safe">SAFE</span>
+                    </div>
+                    <div class="gauge-container">
+                        <div class="gauge-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="gauge-background" cx="50" cy="50" r="45"></circle>
+                                <circle id="gauge-progress" class="gauge-fill" cx="50" cy="50" r="45"></circle>
+                            </svg>
+                            <div class="gauge-text">
+                                <span id="safety-percent">100</span><small>%</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass">
+                    <h3><i class="fas fa-chart-pie"></i> LIVE DETECTIONS</h3>
+                    <div id="stats-grid" class="stats-grid">
+                        <div class="stat-item" data-label="Hardhat"><label><i class="fas fa-hard-hat"></i> Hardhats</label><span class="value">0</span></div>
+                        <div class="stat-item" data-label="Mask"><label><i class="fas fa-mask"></i> Masks</label><span class="value">0</span></div>
+                        <div class="stat-item violation" data-label="NO-Hardhat"><label><i class="fas fa-triangle-exclamation"></i> No Hardhat</label><span class="value">0</span></div>
+                        <div class="stat-item violation" data-label="NO-Mask"><label><i class="fas fa-triangle-exclamation"></i> No Mask</label><span class="value">0</span></div>
+                        <div class="stat-item" data-label="Safety Vest"><label><i class="fas fa-vest"></i> Vests</label><span class="value">0</span></div>
+                        <div class="stat-item violation" data-label="NO-Safety Vest"><label><i class="fas fa-triangle-exclamation"></i> No Vest</label><span class="value">0</span></div>
+                    </div>
+                </div>
+
+                <div class="card glass visual-log">
+                    <h3><i class="fas fa-camera-retro"></i> VISUAL SECURITY FEED</h3>
+                    <div id="visual-alert-feed" class="visual-feed">
+                        <p class="empty-msg">Waiting for events...</p>
+                    </div>
+                </div>
+
+                <div class="card glass settings-card">
+                    <h3><i class="fas fa-sliders"></i> MONITOR CONTROLS</h3>
+                    <div class="input-group">
+                        <select id="stream-selector" class="glass-input">
+                            <option value="0">Monitor 1 (Entrance)</option>
+                            <option value="1">Monitor 2 (Site)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="camera-url" placeholder="IP Camera URL" class="glass-input">
+                        <button onclick="updateSource()" class="btn mini"><i class="fas fa-plug"></i> CONNECT</button>
+                    </div>
+                    <div class="input-group upload-group">
+                        <label for="video-upload" class="btn mini secondary"><i class="fas fa-upload"></i> CHOOSE VIDEO</label>
+                        <input type="file" id="video-upload" accept="video/*" hidden onchange="handleFileUpload(this)">
+                        <span id="file-name" class="hint">No file chosen</span>
+                    </div>
+                    <div class="dual-btns">
+                        <button id="record-btn" class="btn mini secondary" onclick="toggleRecording()"><i class="fas fa-circle-dot"></i> REC</button>
+                        <button class="btn mini secondary" onclick="toggleGallery()"><i class="fas fa-images"></i> GALLERY</button>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="video-section">
+                <div class="video-grid">
+                    <div class="video-wrapper glass">
+                        <div class="cam-label"><i class="fas fa-video"></i> MONITOR 1</div>
+                        <img src="{{ url_for('video_feed', stream_id=0) }}" alt="Feed 1" class="stream-img">
+                        <div class="rec-dot hidden" data-stream="0">● REC</div>
+                    </div>
+                    <div class="video-wrapper glass">
+                        <div class="cam-label"><i class="fas fa-video"></i> MONITOR 2</div>
+                        <img src="{{ url_for('video_feed', stream_id=1) }}" alt="Feed 2" class="stream-img">
+                        <div class="rec-dot hidden" data-stream="1">● REC</div>
+                    </div>
+                </div>
+                <div class="controls-bar glass">
+                    <a href="/generate_report" class="btn primary" id="report-link"><i class="fas fa-file-pdf"></i> SITE COMPLIANCE REPORT</a>
+                    <div class="runtime-info"><i class="fas fa-wave-square"></i> ANALYTICS TRENDS: PERSISTENT</div>
+                </div>
+                <div class="card glass chart-card">
+                    <canvas id="trendsChart" height="120"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <span class="copyright">&copy; 2026 Vision Safesite | GM University</span>
+                <span class="dev-credits">Developed by <strong>Sushma Vinaya SB, Vinayak MB</strong></span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="gallery-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <div class="modal-header"><h3><i class="fas fa-images"></i> EVIDENCE GALLERY</h3><button class="close-btn" onclick="toggleGallery()">&times;</button></div>
+            <div id="incident-grid" class="incident-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        let lastAlertCount = 0;
+        let isMuted = true;
+        const alarmSound = new Audio("data:audio/wav;base64,UklGRnoAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/g==");
+
+        async function updateStats() {
+            try {
+                const response = await fetch('/stats');
+                const streams = await response.json();
+                
+                let aggregated = { Hardhat:0, Mask:0, 'NO-Hardhat':0, 'NO-Mask':0, 'NO-Safety Vest':0, 'Safety Vest':0 };
+                let combinedAlerts = [];
+                let overallRecording = false;
+                let totalPeople = 0, totalViolations = 0;
+
+                streams.forEach((s, idx) => {
+                    for(let k in aggregated) aggregated[k] += s.labels[k] || 0;
+                    combinedAlerts = combinedAlerts.concat(s.alerts);
+                    overallRecording = overallRecording || s.is_recording;
+                    totalPeople += s.compliance;
+                    totalViolations += s.violations;
+                    const rd = document.querySelector(`.rec-dot[data-stream="${idx}"]`);
+                    if(rd) rd.classList.toggle('hidden', !s.is_recording);
+                });
+
+                // Update Stats Detections
+                for (let [label, count] of Object.entries(aggregated)) {
+                    const el = document.querySelector(`.stat-item[data-label="${label}"] .value`);
+                    if (el) el.textContent = count;
+                }
+
+                // Compliance Score Logic
+                const score = totalPeople === 0 ? 100 : Math.max(0, Math.round(((totalPeople - totalViolations) / totalPeople) * 100));
+                document.getElementById('safety-percent').textContent = score;
+                const progress = document.getElementById('gauge-progress');
+                const offset = 283 - (283 * score / 100);
+                progress.style.strokeDashoffset = offset;
+                const label = document.getElementById('compliance-label');
+                label.textContent = score > 90 ? 'SAFE' : (score > 75 ? 'WARNING' : 'DANGER');
+                label.className = `score-status ${score > 90 ? 'safe' : (score > 75 ? 'warning' : 'danger')}`;
+
+                // Visual Alert Feed
+                const feed = document.getElementById('visual-alert-feed');
+                if(combinedAlerts.length > 0) {
+                    const newIds = combinedAlerts.map(a => a.image).join('');
+                    if (newIds !== window.lastAlertIds) {
+                        feed.innerHTML = combinedAlerts.slice(0, 8).map(a => `
+                            <div class="alert-card glass-light slide-in">
+                                <img src="/static/incidents/${a.image}" class="alert-thumb" onclick="window.open(this.src)">
+                                <div class="alert-details">
+                                    <div class="alert-msg">${a.message}</div>
+                                    <div class="alert-time"><i class="far fa-clock"></i> ${a.time}</div>
+                                </div>
+                            </div>
+                        `).join('');
+                        window.lastAlertIds = newIds;
+                    }
+                } else {
+                    feed.innerHTML = '<p class="empty-msg">No active risks detected.</p>';
+                }
+
+                if(combinedAlerts.length > lastAlertCount && !isMuted) { alarmSound.play().catch(e => {}); }
+                lastAlertCount = combinedAlerts.length;
+                document.getElementById('recording-indicator').classList.toggle('hidden', !overallRecording);
+            } catch (e) {}
+        }
+
+        async function updateSource() {
+            const sid = document.getElementById('stream-selector').value;
+            const src = document.getElementById('camera-url').value;
+            if(!src) return;
+            await fetch('/update_source', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ stream_id: sid, source: src }) });
+        }
+
+        async function toggleRecording() {
+            const sid = document.getElementById('stream-selector').value;
+            await fetch('/toggle_recording', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ stream_id: sid }) });
+        }
+
+        async function handleFileUpload(input) {
+            if(!input.files[0]) return;
+            const sid = document.getElementById('stream-selector').value;
+            const formData = new FormData();
+            formData.append('video', input.files[0]);
+            formData.append('stream_id', sid);
+            await fetch('/upload_video', { method: 'POST', body: formData });
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('mute-btn').innerHTML = isMuted ? '<i class="fas fa-volume-mute"></i> ALARM MUTED' : '<i class="fas fa-volume-up"></i> ALARM ACTIVE';
+        }
+
+        function toggleGallery() {
+            const modal = document.getElementById('gallery-modal');
+            modal.classList.toggle('hidden');
+            if(!modal.classList.contains('hidden')) loadGallery();
+        }
+
+        async function loadGallery() {
+            const res = await fetch('/api/incidents');
+            const files = await res.json();
+            document.getElementById('incident-grid').innerHTML = files.length ? files.map(f => `<div class="incident-item glass"><img src="/static/incidents/${f}" onclick="window.open(this.src)"><div class="incident-label"><i class="fas fa-clock"></i> ${f.split('_')[2] || 'Snapshot'}</div></div>`).join('') : '<p class="empty-msg">Gallery empty.</p>';
+        }
+
+        let trendsChart;
+        function initChart() {
+            trendsChart = new Chart(document.getElementById('trendsChart'), {
+                type: 'line',
+                data: { labels: [], datasets: [{ borderColor: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.1)', data: [], fill: true, tension: 0.4, borderWidth: 2, pointRadius: 0 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { display: false, beginAtZero: true }, x: { display: false } } }
+            });
+        }
+        async function updateChart() {
+            try {
+                const res = await fetch('/api/history');
+                const data = await res.json();
+                const keys = Object.keys(data).sort().slice(-10);
+                trendsChart.data.labels = keys.map(k => k.split(' ')[1]);
+                trendsChart.data.datasets[0].data = keys.map(k => (data[k]['NO-Hardhat']||0) + (data[k]['NO-Mask']||0) + (data[k]['NO-Safety Vest']||0));
+                trendsChart.update();
+            } catch(e) {}
+        }
+
+        setInterval(updateStats, 1000);
+        setInterval(updateChart, 10000);
+        initChart();
+    </script>
+</body>
+</html>
